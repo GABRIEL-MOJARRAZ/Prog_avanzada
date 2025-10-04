@@ -1,0 +1,339 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <script src="tau-prolog.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 450px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .container:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .card {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h2 i {
+            font-size: 20px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        button {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #respuesta, #respuesta2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .positive {
+            background-color: rgba(76, 201, 240, 0.2);
+            color: #0a9396;
+            border: 1px solid rgba(76, 201, 240, 0.5);
+        }
+
+        .negative {
+            background-color: rgba(247, 37, 133, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(247, 37, 133, 0.3);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e9ecef, transparent);
+            margin: 20px 0;
+        }
+
+        /* Iconos */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .icon-user {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234361ee"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>');
+        }
+
+        .icon-book {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234361ee"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>');
+        }
+
+        .icon-advance {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234361ee"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>');
+        }
+
+        .icon-search {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>');
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Base de Conocimiento de Cursos</h1>
+        <p class="subtitle">Consulta la elegibilidad de estudiantes para cursos</p>
+
+        <div class="card">
+            <h2><span class="icon icon-user"></span> Información del Estudiante</h2>
+            <p>Selecciona el estudiante:</p>
+            <select id="estudiante">
+                <option value="ana">Ana</option>
+                <option value="juan" selected>Juan</option>
+                <option value="luis">Luis</option>
+                <option value="pedro">Pedro</option>
+                <option value="angel">Angel</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon icon-book"></span> Selección de Curso</h2>
+            <p>Selecciona el curso que quiere tomar:</p>
+            <select id="sel_curso">
+                <option value='matematicas'>Matemáticas</option>
+                <option value='fisica'>Física</option>
+                <option value='quimica'>Química</option>
+                <option value='programacion'>Programación</option>
+            </select>
+        </div>
+
+        <button id="busca" onclick="consulta()">
+            <span class="icon icon-search"></span> Consultar Base de Conocimiento
+        </button>
+        <p id="respuesta"></p>
+
+        <div class="divider"></div>
+
+        <div class="card">
+            <h2><span class="icon icon-advance"></span> Curso Avanzado</h2>
+            <p>¿Puede tomar un curso avanzado?</p>
+            <p id="respuesta2"></p>
+        </div>
+
+        <button id="btn_avanzado" onclick="consulta_avanzado()">
+            <span class="icon icon-search"></span> Consultar Curso Avanzado
+        </button>
+    </div>
+
+    <script id="cursos.pl" type="text/prolog">
+        % Requerimientos de aprobación de cursos
+        aprobado(ana, matematicas).
+        aprobado(juan, fisica).
+        aprobado(luis, matematicas).
+        aprobado(pedro, programacion).
+
+        % Un estudiante puede tomar un curso si tiene aprobado el curso anterior
+        curso_avanzado(X, fisica):- aprobado(X, matematicas).
+        curso_avanzado(X, quimica):- aprobado(X, fisica).
+        curso_avanzado(X, programacion):- aprobado(X, quimica).
+
+        % Curso básico disponible para todos los estudiantes
+        curso_basico(X, matematicas):- true.
+        curso_basico(X, fisica):- true.
+        curso_basico(X, quimica):- true.
+        curso_basico(X, programacion):- true.
+    </script>
+
+    <script>
+        function buscar(pregunta,p){
+            var session = pl.create();
+            var parser=session.consult("cursos.pl");
+            var respuesta=false;
+            if (parser==true){
+                session.query(pregunta);
+                var callback = function( answer ) { 
+                    let r=pl.format_answer( answer );
+                    console.log( "respuesta: "+ r);
+                    if(r.substring(0,4)=='true'){
+                        respuesta=true;
+                    }else{
+                        respuesta=false;
+                    }
+                };
+                session.answer(callback);
+            }else{
+                console.log("analizador: error "+parser);
+                respuesta=false;
+            }
+            return respuesta;
+        }
+        
+        function consulta(){
+            let puede_tomar=document.getElementById("sel_curso").value;
+            var p=document.getElementById("estudiante").value;
+            if(p.length>0){
+                let pregunta="";
+                if(puede_tomar=='matematicas'){
+                    pregunta="curso_basico("+p+",matematicas)";
+                }else if(puede_tomar=='fisica'){
+                    pregunta="curso_avanzado("+p+",fisica)";
+                }else if(puede_tomar=='quimica'){
+                    pregunta="curso_avanzado("+p+",quimica)";
+                }else if(puede_tomar=='programacion'){
+                    pregunta="curso_avanzado("+p+",programacion)";
+                }
+                pregunta+='.';
+                console.log(pregunta,p);
+                r=respuesta=buscar(pregunta,p);
+                const respuestaElement = document.getElementById("respuesta");
+                if (r){
+                    respuestaElement.innerHTML = p + " sí puede tomar el curso de " + puede_tomar;
+                    respuestaElement.className = "positive";
+                }else{
+                    respuestaElement.innerHTML = p + " NO puede tomar el curso de " + puede_tomar;
+                    respuestaElement.className = "negative";
+                }
+                
+            }else{
+                document.getElementById("respuesta").innerHTML="Debe escribir un nombre";
+            }
+        }
+        
+        function consulta_avanzado(){
+            var p=document.getElementById("estudiante").value;
+            if(p.length>0){
+                let pregunta="curso_avanzado("+p+",programacion).";
+                console.log(pregunta);
+                r=respuesta=buscar(pregunta,p);
+                const respuestaElement = document.getElementById("respuesta2");
+                if (r){
+                    respuestaElement.innerHTML = p + " sí puede tomar un curso avanzado";
+                    respuestaElement.className = "positive";
+                }else{
+                    respuestaElement.innerHTML = p + " NO puede tomar un curso avanzado";
+                    respuestaElement.className = "negative";
+                }
+            }else{
+                document.getElementById("respuesta2").innerHTML="Debe escribir un nombre";
+            }
+        }
+    </script>
+
+</body>
+</html>
